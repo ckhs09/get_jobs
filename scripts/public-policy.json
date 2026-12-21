@@ -1,0 +1,70 @@
+{
+  "project": "get_jobs",
+  "source_exact": [
+    "LICENSE",
+    "CLA.md",
+    "README.md",
+    "build.gradle.kts",
+    "settings.gradle",
+    "gradle.properties",
+    "gradlew",
+    "gradlew.bat",
+    ".gitignore",
+    "gradle/wrapper/gradle-wrapper.jar",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "src/main/resources/application.yaml",
+    "src/main/resources/banner.txt",
+    "front/package.json",
+    "front/package-lock.json",
+    "front/pnpm-lock.yaml",
+    "front/pnpm-workspace.yaml",
+    "front/components.json",
+    "front/eslint.config.mjs",
+    "front/next.config.ts",
+    "front/postcss.config.mjs",
+    "front/tailwind.config.ts",
+    "front/tsconfig.json",
+    "front/server.config.js",
+    "front/start-dev.mjs",
+    "front/start-prod.mjs",
+    "front/.gitignore"
+  ],
+  "source_trees": {
+    "src/main/java": [
+      ".java"
+    ],
+    "src/test/java": [
+      ".java"
+    ],
+    "front/app": [
+      ".ts",
+      ".tsx",
+      ".css",
+      ".ico"
+    ],
+    "front/components": [
+      ".ts",
+      ".tsx"
+    ],
+    "front/lib": [
+      ".ts",
+      ".tsx"
+    ],
+    "front/public": [
+      ".svg"
+    ],
+    "front/scripts": [
+      ".mjs"
+    ]
+  },
+  "shared_exact": [
+    "PUBLIC_DISTRIBUTION.md",
+    "config/ai.example.json",
+    "scripts/public-policy.json",
+    "scripts/public_package.py",
+    "scripts/test_public_package.py",
+    "AI_WORKBENCH.md"
+  ],
+  "artifact": "build/libs/get_jobs-2.0.11.jar",
+  "artifact_kind": "jar"
+}

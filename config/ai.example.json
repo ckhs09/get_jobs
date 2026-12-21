@@ -1,0 +1,12 @@
+{
+  "primary": {
+    "base_url": "https://api.chatnest.top/v1",
+    "api_key": "",
+    "model": ""
+  },
+  "fallback": {
+    "base_url": "https://fallback.example.invalid/v1",
+    "api_key": "",
+    "model": ""
+  }
+}
