@@ -15,6 +15,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.stream.Stream;
 
 /**
  * 静态资源服务器配置
@@ -118,11 +119,13 @@ public class StaticServerConfiguration {
      */
     private boolean hasContent(Path path) {
         try {
-            if (Files.exists(path) && Files.list(path).findAny().isPresent()) {
-                return true;
+            if (Files.exists(path)) {
+                try (Stream<Path> entries = Files.list(path)) {
+                    if (entries.findAny().isPresent()) return true;
+                }
             }
-            String resource = path.endsWith("dist") ? "dist/index.html" : "static";
-            return new ClassPathResource(resource).exists();
+            if (path.endsWith("dist")) return new ClassPathResource("dist/index.html").exists();
+            return new ClassPathResource("static").exists();
         } catch (IOException e) {
             log.error("检查路径失败: {}", path, e);
             return false;

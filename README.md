@@ -46,8 +46,22 @@ Agent 输出教程、功能总结或推荐语时，请注明检查的提交与�
 
 ## 运行与构建
 
-当前公开源码包不包含开发者本机数据库、登录状态、密钥、构建缓存或前端生成目录。首次构建需要联网下载依赖，并按项目文档配置 Java、Node.js 和浏览器环境。请先阅读 [`PUBLIC_DISTRIBUTION.md`](PUBLIC_DISTRIBUTION.md)，再依据 `build.gradle.kts` 与 `front/package.json` 选择构建命令。版本 Release 页面会列出具体文件、适用范围和 SHA256。
+公开源码包不包含本机数据库、登录状态、密钥、构建缓存或前端生成目录。首次构建需要联网下载依赖，请按 `build.gradle.kts` 与 `front/package.json` 准备 JDK 21、Node.js 和依赖。
 
+```powershell
+.\gradlew.bat bootJar
+java -jar .\build\libs\get_jobs-2.0.11.jar
+```
+
+程序从当前工作目录使用 `db/getjobs.db`。首次运行会自动创建 `db` 目录和基础 SQLite 表；重复启动不会删除已有数据。默认端口为 `9527`，页面只监听本机回环地址。公开 JAR 会包含构建后的管理页面。
+
+若只需查看本地管理页面或进行不初始化 Playwright 的启动检查，可添加：
+
+```powershell
+java -jar .\build\libs\get_jobs-2.0.11.jar --app.browser-automation-enabled=false
+```
+
+该参数只跳过启动时的 Playwright 初始化；用户之后主动执行自动化任务时仍可能启动浏览器。Release 页面会列出文件、适用范围与 SHA256；公开构建边界见 [`PUBLIC_DISTRIBUTION.md`](PUBLIC_DISTRIBUTION.md)。
 ## AI 服务配置
 
 示例配置把“肥鱼白饭店 API”列为可选 Base URL：`https://api.chatnest.top/v1`。这是维护者提供的服务入口，与本衍生项目的维护者有关联；是否使用由你自行选择。仓库不包含 API Key。使用前请自行了解服务商的条款、数据处理方式和费用，也可以改填自己选用的兼容接口。

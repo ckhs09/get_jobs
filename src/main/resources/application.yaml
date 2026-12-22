@@ -17,9 +17,6 @@ spring:
     hikari:
       maximum-pool-size: 5
       connection-test-query: SELECT 1
-  sql:
-    init:
-      mode: never  # 数据库文件已存在，不需要自动初始化
   output:
     ansi:
       enabled: always
@@ -31,6 +28,7 @@ server:
 
 app:
   open-browser: false  # 启动时不自动弹出管理页面；需要自动打开时设为 true
+  browser-automation-enabled: true  # 设为 false 可仅打开本地管理页面，不初始化招聘平台浏览器
 
 # 日志配置
 # 控制台与文件统一 UTF-8。Cursor/VS Code 终端、以及 chcp 65001 的 cmd 均按 UTF-8 显示。

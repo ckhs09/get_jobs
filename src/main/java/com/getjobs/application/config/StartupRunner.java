@@ -12,6 +12,7 @@ import com.getjobs.application.service.BossService;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URI;
+import org.springframework.core.io.ClassPathResource;
 
 /**
  * 应用启动后初始化浏览器，可按配置自动打开管理页面
@@ -26,6 +27,9 @@ public class StartupRunner implements ApplicationRunner {
 
     @Value("${app.open-browser:false}")
     private boolean openBrowserOnStartup;
+
+    @Value("${app.browser-automation-enabled:true}")
+    private boolean browserAutomationEnabled;
 
     private static final int FRONTEND_PORT = 6866;
     private static final String FRONTEND_URL = "http://localhost:" + FRONTEND_PORT;
@@ -51,7 +55,12 @@ public class StartupRunner implements ApplicationRunner {
             log.info("未找到可用的管理页面，跳过自动打开浏览器");
         }
 
-        // 管理页面就绪后初始化 Playwright。
+        // 纯管理页启动和打包验收可显式跳过招聘平台浏览器初始化。
+        if (!browserAutomationEnabled) {
+            log.info("已通过 app.browser-automation-enabled=false 跳过 Playwright 初始化");
+            return;
+        }
+
         try {
             playwrightManager.init();
         } catch (Exception e) {
@@ -125,12 +134,15 @@ public class StartupRunner implements ApplicationRunner {
             // 检查dist文件夹是否存在
             java.io.File distDir = new java.io.File("src/main/resources/dist");
             if (distDir.exists() && distDir.isDirectory()) {
-                // 检查是否有文件（不包括隐藏文件）
                 java.io.File[] files = distDir.listFiles(file -> !file.getName().startsWith("."));
                 if (files != null && files.length > 0) {
                     log.info("发现静态资源文件夹: {}, 文件数: {}", distDir.getAbsolutePath(), files.length);
                     return true;
                 }
+            }
+            if (new ClassPathResource("dist/index.html").exists()) {
+                log.info("发现 JAR 内置管理页面资源");
+                return true;
             }
         } catch (Exception e) {
             log.debug("检查静态资源时出错: {}", e.getMessage());
