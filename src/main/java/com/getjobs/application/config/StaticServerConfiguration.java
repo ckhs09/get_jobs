@@ -6,6 +6,7 @@ import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactor
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.ClassPathResource;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
@@ -117,10 +118,11 @@ public class StaticServerConfiguration {
      */
     private boolean hasContent(Path path) {
         try {
-            if (!Files.exists(path)) {
-                return false;
+            if (Files.exists(path) && Files.list(path).findAny().isPresent()) {
+                return true;
             }
-            return Files.list(path).findAny().isPresent();
+            String resource = path.endsWith("dist") ? "dist/index.html" : "static";
+            return new ClassPathResource(resource).exists();
         } catch (IOException e) {
             log.error("检查路径失败: {}", path, e);
             return false;
